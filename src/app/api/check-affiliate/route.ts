@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     await supabase.from("results").insert({
       url,
       is_affiliate: isAffiliate,
-      extracted_links: links,
+      extracted_link: JSON.stringify(links),
     });
 
     return NextResponse.json({ isAffiliate, links });
